@@ -3,23 +3,20 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <meta name="theme-color" content="#0d0f13" />
-  <title>CS2 Studio — Конструктор autoexec.cfg, прицела и оптимизации FPS</title>
+  <meta name="theme-color" content="#111214" />
+  <title>CS2 Config &amp; FPS — Danyae777</title>
   <style>
     :root {
-      --bg: #0d0f13;
-      --panel: #14171e;
-      --panel-2: #1b1f29;
-      --border: #262c3a;
-      --border-hi: #374054;
-      --text: #eef1f6;
-      --muted: #8c96aa;
-      --accent: #f59e0b;
-      --accent-dim: rgba(245, 158, 11, 0.14);
-      --green: #22c55e;
-      --green-dim: rgba(34, 197, 94, 0.14);
-      --radius: 10px;
-      --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace;
+      --bg: #111214;
+      --bg-subtle: #181a1f;
+      --bg-hover: #1f2229;
+      --line: #272a33;
+      --line-strong: #383d4a;
+      --text: #eceef2;
+      --muted: #8a919e;
+      --accent: #e59a24;
+      --green: #38c172;
+      --mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
     }
 
     * {
@@ -37,126 +34,88 @@
       -webkit-font-smoothing: antialiased;
     }
 
-    .wrap {
-      max-width: 1180px;
+    /* Flat Top Navbar (no card, no square logo) */
+    .navbar {
+      border-bottom: 1px solid var(--line);
+      background: var(--bg);
+      position: sticky;
+      top: 0;
+      z-index: 20;
+    }
+
+    .navbar-inner {
+      max-width: 1140px;
       margin: 0 auto;
-      padding: 20px 16px 56px;
-    }
-
-    /* Top Store Bar */
-    .store-bar {
+      padding: 0 20px;
+      min-height: 56px;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 12px;
-      background: var(--panel);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 11px 15px;
-      margin-bottom: 18px;
-      text-decoration: none;
-      color: var(--text);
-      transition: border-color 0.15s, background 0.15s;
-    }
-
-    .store-bar:hover {
-      border-color: var(--border-hi);
-      background: var(--panel-2);
-    }
-
-    .store-left {
-      display: flex;
-      align-items: center;
-      gap: 11px;
-      min-width: 0;
-    }
-
-    .store-mark {
-      width: 34px;
-      height: 34px;
-      border-radius: 8px;
-      background: var(--accent-dim);
-      color: var(--accent);
-      font-weight: 800;
-      font-size: 13px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      flex-shrink: 0;
-      letter-spacing: 0.04em;
-    }
-
-    .store-title {
-      font-weight: 600;
-      font-size: 14.5px;
-    }
-
-    .store-sub {
-      font-size: 12.5px;
-      color: var(--muted);
-    }
-
-    .store-link {
-      font-size: 13px;
-      font-weight: 600;
-      color: var(--accent);
-      background: var(--accent-dim);
-      padding: 6px 11px;
-      border-radius: 7px;
-      flex-shrink: 0;
-    }
-
-    /* Header */
-    .header {
-      display: flex;
+      gap: 16px;
       flex-wrap: wrap;
-      align-items: flex-end;
-      justify-content: space-between;
-      gap: 14px;
-      margin-bottom: 20px;
-      padding-bottom: 16px;
-      border-bottom: 1px solid var(--border);
     }
 
-    .header h1 {
-      margin: 0;
-      font-size: 24px;
+    .brand {
       font-weight: 700;
-      letter-spacing: -0.02em;
+      font-size: 15.5px;
+      letter-spacing: -0.01em;
+      color: var(--text);
+      white-space: nowrap;
     }
 
-    .header p {
-      margin: 4px 0 0;
+    .brand span {
       color: var(--muted);
-      font-size: 14px;
+      font-weight: 400;
+      margin-left: 6px;
+      font-size: 13.5px;
     }
 
-    .nav-tabs {
+    .nav-links {
       display: flex;
-      gap: 6px;
-      background: var(--panel);
-      border: 1px solid var(--border);
-      padding: 4px;
-      border-radius: 9px;
+      align-items: center;
+      gap: 4px;
     }
 
-    .nav-tab {
-      background: transparent;
+    .nav-btn {
+      background: none;
       border: none;
+      border-bottom: 2px solid transparent;
       color: var(--muted);
       font-family: inherit;
-      font-size: 13.5px;
-      font-weight: 600;
-      padding: 7px 14px;
-      border-radius: 6px;
+      font-size: 14px;
+      font-weight: 500;
+      padding: 17px 12px 15px;
       cursor: pointer;
-      transition: 0.15s;
+      transition: color 0.15s, border-color 0.15s;
     }
 
-    .nav-tab.active {
-      background: var(--panel-2);
+    .nav-btn:hover {
       color: var(--text);
-      box-shadow: inset 0 0 0 1px var(--border-hi);
+    }
+
+    .nav-btn.active {
+      color: var(--text);
+      border-bottom-color: var(--accent);
+    }
+
+    .fp-link {
+      color: var(--accent);
+      text-decoration: none;
+      font-size: 13.5px;
+      font-weight: 500;
+      white-space: nowrap;
+      padding: 6px 0;
+    }
+
+    .fp-link:hover {
+      text-decoration: underline;
+    }
+
+    /* Main Content Container */
+    .container {
+      max-width: 1140px;
+      margin: 0 auto;
+      padding: 28px 20px 64px;
     }
 
     .view {
@@ -167,132 +126,143 @@
       display: block;
     }
 
-    /* Main Builder Grid */
-    .grid-2 {
+    /* Two-column flat layout */
+    .builder-layout {
       display: grid;
       grid-template-columns: 1fr;
-      gap: 18px;
+      gap: 36px;
     }
 
-    @media (min-width: 920px) {
-      .grid-2 {
-        grid-template-columns: minmax(0, 1.12fr) minmax(0, 0.88fr);
+    @media (min-width: 900px) {
+      .builder-layout {
+        grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
         align-items: start;
       }
 
-      .sticky-col {
+      .output-col {
         position: sticky;
-        top: 18px;
+        top: 76px;
       }
     }
 
-    .panel {
-      background: var(--panel);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 16px;
-      margin-bottom: 16px;
+    /* Flat Sections separated by thin hairlines */
+    .block {
+      padding-bottom: 24px;
+      margin-bottom: 24px;
+      border-bottom: 1px solid var(--line);
     }
 
-    .panel-title {
-      font-size: 12.5px;
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 0.05em;
-      color: var(--muted);
-      margin: 0 0 12px;
+    .block:last-child {
+      border-bottom: none;
+      margin-bottom: 0;
+      padding-bottom: 0;
+    }
+
+    .block-head {
       display: flex;
-      align-items: center;
+      align-items: baseline;
       justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 14px;
     }
 
-    /* Pro Presets */
-    .preset-row {
+    .block-head h2 {
+      margin: 0;
+      font-size: 15px;
+      font-weight: 600;
+      color: var(--text);
+    }
+
+    .block-head small {
+      font-size: 12.5px;
+      color: var(--muted);
+    }
+
+    /* Preset strip */
+    .preset-strip {
       display: flex;
       flex-wrap: wrap;
-      gap: 7px;
+      gap: 6px;
     }
 
     .preset-btn {
-      background: var(--panel-2);
-      border: 1px solid var(--border);
-      color: var(--text);
+      background: transparent;
+      border: 1px solid var(--line-strong);
+      color: var(--muted);
       font-family: inherit;
       font-size: 13px;
-      font-weight: 600;
-      padding: 7px 13px;
-      border-radius: 7px;
+      font-weight: 500;
+      padding: 5px 12px;
+      border-radius: 4px;
       cursor: pointer;
-      transition: 0.15s;
+      transition: 0.12s;
     }
 
     .preset-btn:hover {
-      border-color: var(--border-hi);
+      color: var(--text);
+      border-color: var(--muted);
     }
 
     .preset-btn.active {
-      background: var(--accent-dim);
-      border-color: var(--accent);
-      color: var(--accent);
+      color: var(--bg);
+      background: var(--text);
+      border-color: var(--text);
+      font-weight: 600;
     }
 
-    /* Crosshair Preview */
-    .xhair-box {
+    /* Crosshair stage */
+    .xhair-stage {
       position: relative;
-      width: 100%;
-      height: 170px;
-      border-radius: 8px;
-      border: 1px solid var(--border);
+      height: 164px;
+      background: #23272f;
+      border: 1px solid var(--line);
+      border-radius: 4px;
+      margin-bottom: 16px;
       overflow: hidden;
-      margin-bottom: 14px;
-      background:
-        radial-gradient(circle at 50% 50%, #3a404d 0%, #232730 58%, #15181f 100%);
     }
 
-    .xhair-box.bg-bright {
-      background:
-        radial-gradient(circle at 50% 50%, #d6cbb8 0%, #b5a68e 60%, #8f816a 100%);
+    .xhair-stage.light {
+      background: #c7bba4;
     }
 
-    .xhair-box canvas {
+    .xhair-stage canvas {
       width: 100%;
       height: 100%;
       display: block;
     }
 
-    .xhair-bg-toggle {
+    .bg-switch {
       position: absolute;
       top: 8px;
       right: 8px;
-      background: rgba(13, 15, 19, 0.72);
-      border: 1px solid var(--border-hi);
+      background: rgba(17, 18, 20, 0.72);
       color: var(--text);
+      border: 1px solid var(--line-strong);
+      font-family: inherit;
       font-size: 11.5px;
-      font-weight: 600;
-      padding: 4px 9px;
-      border-radius: 6px;
+      padding: 4px 8px;
+      border-radius: 3px;
       cursor: pointer;
     }
 
-    /* Sliders & Form Controls */
-    .ctrl-grid {
+    /* Controls */
+    .fields-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
-      gap: 12px;
+      grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+      gap: 14px 18px;
     }
 
-    .ctrl label {
+    .field label {
       display: flex;
       justify-content: space-between;
       font-size: 12.5px;
       color: var(--muted);
-      margin-bottom: 5px;
+      margin-bottom: 6px;
     }
 
-    .ctrl label strong {
+    .field label output {
       color: var(--text);
       font-family: var(--mono);
-      font-weight: 600;
     }
 
     input[type="range"] {
@@ -301,88 +271,84 @@
       cursor: pointer;
     }
 
-    select, input[type="text"] {
+    select {
       width: 100%;
-      background: var(--bg);
-      border: 1px solid var(--border);
+      background: var(--bg-subtle);
+      border: 1px solid var(--line-strong);
       color: var(--text);
       font-family: inherit;
-      font-size: 14px;
-      padding: 8px 10px;
-      border-radius: 7px;
+      font-size: 13.5px;
+      padding: 7px 9px;
+      border-radius: 4px;
       outline: none;
     }
 
-    select:focus, input[type="text"]:focus {
+    select:focus {
       border-color: var(--accent);
     }
 
-    /* Binds Checklist */
-    .bind-list {
-      display: grid;
-      grid-template-columns: 1fr;
-      gap: 8px;
-    }
-
-    .bind-item {
+    /* Flat checklist for binds */
+    .bind-row {
       display: flex;
       align-items: flex-start;
       gap: 10px;
-      background: var(--bg);
-      border: 1px solid var(--border);
-      border-radius: 8px;
-      padding: 9px 11px;
+      padding: 8px 0;
+      border-bottom: 1px solid var(--line);
       cursor: pointer;
       user-select: none;
     }
 
-    .bind-item input {
+    .bind-row:last-child {
+      border-bottom: none;
+    }
+
+    .bind-row input {
       margin-top: 3px;
       accent-color: var(--accent);
-      width: 16px;
-      height: 16px;
+      width: 15px;
+      height: 15px;
       flex-shrink: 0;
     }
 
-    .bind-name {
-      font-size: 13.5px;
-      font-weight: 600;
+    .bind-title {
+      font-size: 14px;
+      font-weight: 500;
     }
 
-    .bind-desc {
-      font-size: 12px;
+    .bind-note {
+      font-size: 12.5px;
       color: var(--muted);
     }
 
-    /* Code Output */
-    .code-box {
-      background: var(--bg);
-      border: 1px solid var(--border);
-      border-radius: 8px;
-      padding: 12px;
-      font-family: var(--mono);
-      font-size: 12px;
-      line-height: 1.5;
-      color: #d6dde9;
-      white-space: pre-wrap;
-      word-break: break-all;
-      max-height: 360px;
-      overflow-y: auto;
-    }
-
-    .launch-box {
-      background: var(--bg);
-      border: 1px solid var(--border);
-      border-radius: 8px;
+    /* Output Code */
+    .launch-line {
+      background: var(--bg-subtle);
+      border: 1px solid var(--line);
+      border-radius: 4px;
       padding: 10px 12px;
       font-family: var(--mono);
       font-size: 12.5px;
       color: var(--accent);
       word-break: break-word;
-      margin-bottom: 10px;
     }
 
-    .btn-row {
+    .cfg-pre {
+      background: var(--bg-subtle);
+      border: 1px solid var(--line);
+      border-radius: 4px;
+      padding: 12px;
+      font-family: var(--mono);
+      font-size: 12px;
+      line-height: 1.55;
+      color: #d4d8e1;
+      white-space: pre-wrap;
+      word-break: break-word;
+      max-height: 390px;
+      overflow-y: auto;
+      margin: 0;
+    }
+
+    .actions {
       display: flex;
       flex-wrap: wrap;
       gap: 8px;
@@ -392,116 +358,212 @@
     .btn {
       font-family: inherit;
       font-size: 13.5px;
-      font-weight: 600;
-      padding: 9px 14px;
-      border-radius: 8px;
-      border: 1px solid var(--border);
-      background: var(--panel-2);
+      font-weight: 500;
+      padding: 8px 14px;
+      border-radius: 4px;
+      border: 1px solid var(--line-strong);
+      background: var(--bg-subtle);
       color: var(--text);
       cursor: pointer;
-      transition: 0.15s;
+      transition: 0.12s;
     }
 
     .btn:hover {
-      border-color: var(--border-hi);
+      background: var(--bg-hover);
     }
 
-    .btn-accent {
+    .btn-primary {
       background: var(--accent);
       border-color: var(--accent);
-      color: #0d0f13;
-      font-weight: 700;
+      color: #111214;
+      font-weight: 600;
     }
 
-    .btn-accent:hover {
+    .btn-primary:hover {
       filter: brightness(1.06);
+      background: var(--accent);
     }
 
     .btn.copied {
-      background: var(--green-dim);
       border-color: var(--green);
       color: var(--green);
     }
 
-    /* Optimization Guide Tables */
-    .guide-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-      gap: 16px;
+    /* Interactive Optimization Accordion (Flat Table Style) */
+    .opt-intro {
+      color: var(--muted);
+      font-size: 14px;
+      margin: 0 0 24px;
     }
 
-    .kv-table {
-      width: 100%;
-      border-collapse: collapse;
-      font-size: 13.5px;
+    .opt-section {
+      margin-bottom: 32px;
     }
 
-    .kv-table tr {
-      border-bottom: 1px solid var(--border);
-    }
-
-    .kv-table tr:last-child {
-      border-bottom: none;
-    }
-
-    .kv-table td {
-      padding: 8px 4px;
-      vertical-align: top;
-    }
-
-    .kv-table td:last-child {
-      text-align: right;
+    .opt-section h2 {
+      font-size: 15px;
       font-weight: 600;
+      margin: 0 0 10px;
+      color: var(--text);
+    }
+
+    .opt-list {
+      border-top: 1px solid var(--line);
+    }
+
+    .opt-item {
+      border-bottom: 1px solid var(--line);
+    }
+
+    .opt-item summary {
+      list-style: none;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 11px 4px;
+      cursor: pointer;
+      transition: background 0.12s;
+    }
+
+    .opt-item summary::-webkit-details-marker {
+      display: none;
+    }
+
+    .opt-item summary:hover {
+      background: var(--bg-subtle);
+    }
+
+    .opt-name {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 14px;
+      font-weight: 500;
+    }
+
+    .opt-plus {
+      color: var(--muted);
+      font-family: var(--mono);
+      font-size: 14px;
+      width: 14px;
+      text-align: center;
+      flex-shrink: 0;
+    }
+
+    .opt-item[open] .opt-plus {
       color: var(--accent);
     }
 
-    .path-code {
+    .opt-val {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--accent);
+      text-align: right;
+      flex-shrink: 0;
+    }
+
+    .opt-how {
+      padding: 4px 12px 14px 28px;
+      font-size: 13.5px;
+      color: var(--muted);
+      line-height: 1.55;
+    }
+
+    .opt-how strong {
+      color: var(--text);
+      font-weight: 600;
+    }
+
+    .opt-how code {
+      font-family: var(--mono);
+      font-size: 12.5px;
+      background: var(--bg-subtle);
+      border: 1px solid var(--line);
+      padding: 1px 6px;
+      border-radius: 3px;
+      color: var(--text);
+    }
+
+    /* Install View */
+    .install-steps {
+      max-width: 720px;
+    }
+
+    .install-step {
+      padding: 14px 0;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .install-step:last-child {
+      border-bottom: none;
+    }
+
+    .install-step h3 {
+      margin: 0 0 6px;
+      font-size: 14.5px;
+      font-weight: 600;
+    }
+
+    .install-step p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    .path-line {
       display: block;
-      background: var(--bg);
-      border: 1px solid var(--border);
-      border-radius: 7px;
-      padding: 8px 10px;
+      margin-top: 8px;
+      background: var(--bg-subtle);
+      border: 1px solid var(--line);
+      padding: 9px 11px;
+      border-radius: 4px;
       font-family: var(--mono);
       font-size: 12px;
-      color: #cbd5e1;
-      margin: 8px 0;
+      color: var(--text);
       word-break: break-all;
+    }
+
+    @media (max-width: 640px) {
+      .navbar-inner {
+        padding: 8px 14px;
+      }
+      .nav-btn {
+        padding: 8px 8px;
+        font-size: 13px;
+      }
+      .container {
+        padding: 20px 14px 48px;
+      }
     }
   </style>
 </head>
 <body>
-  <div class="wrap">
-    <a class="store-bar" href="https://funpay.com/users/330391/" target="_blank" rel="noopener noreferrer">
-      <div class="store-left">
-        <div class="store-mark">FP</div>
-        <div>
-          <div class="store-title">Danyae777 · Магазин на FunPay</div>
-          <div class="store-sub">Аккаунты, конфиги, скрипты и поддержка по заказу</div>
-        </div>
+  <nav class="navbar">
+    <div class="navbar-inner">
+      <div class="brand">CS2 Config <span>autoexec &amp; fps</span></div>
+      <div class="nav-links">
+        <button class="nav-btn active" id="tabBuilder" onclick="switchView('builder')">Конфиг</button>
+        <button class="nav-btn" id="tabFps" onclick="switchView('fps')">Оптимизация FPS</button>
+        <button class="nav-btn" id="tabInstall" onclick="switchView('install')">Установка</button>
       </div>
-      <span class="store-link">Открыть FunPay ↗</span>
-    </a>
+      <a class="fp-link" href="https://funpay.com/users/330391/" target="_blank" rel="noopener noreferrer">Danyae777 · FunPay ↗</a>
+    </div>
+  </nav>
 
-    <header class="header">
-      <div>
-        <h1>CS2 Studio — Конфиг и буст FPS</h1>
-        <p>Интерактивный конструктор autoexec.cfg, прицела, биндов и безопасная оптимизация CS2 / Windows</p>
-      </div>
-      <div class="nav-tabs">
-        <button class="nav-tab active" id="tabBuilder" onclick="switchView('builder')">Конструктор CFG</button>
-        <button class="nav-tab" id="tabFps" onclick="switchView('fps')">Оптимизация FPS</button>
-        <button class="nav-tab" id="tabInstall" onclick="switchView('install')">Куда вставлять</button>
-      </div>
-    </header>
-
+  <main class="container">
     <!-- VIEW 1: CFG BUILDER -->
     <section class="view active" id="viewBuilder">
-      <div class="grid-2">
+      <div class="builder-layout">
         <div>
-          <div class="panel">
-            <div class="panel-title"><span>1. Пресет про-игрока</span></div>
-            <div class="preset-row" id="presetRow">
-              <button class="preset-btn active" onclick="applyPreset('donk', this)">donk</button>
+          <div class="block">
+            <div class="block-head">
+              <h2>База настроек</h2>
+              <small>По умолчанию — чистый конфиг с нуля</small>
+            </div>
+            <div class="preset-strip" id="presetRow">
+              <button class="preset-btn active" onclick="applyPreset('custom', this)">Свой (с нуля)</button>
+              <button class="preset-btn" onclick="applyPreset('donk', this)">donk</button>
               <button class="preset-btn" onclick="applyPreset('monesy', this)">m0NESY</button>
               <button class="preset-btn" onclick="applyPreset('zywoo', this)">ZywOo</button>
               <button class="preset-btn" onclick="applyPreset('s1mple', this)">s1mple</button>
@@ -509,57 +571,62 @@
             </div>
           </div>
 
-          <div class="panel">
-            <div class="panel-title"><span>2. Прицел (живой предпросмотр)</span></div>
-            <div class="xhair-box" id="xhairBox">
-              <canvas id="xhairCanvas" width="460" height="170"></canvas>
-              <button class="xhair-bg-toggle" type="button" onclick="toggleXhairBg()">Светлый / тёмный фон</button>
+          <div class="block">
+            <div class="block-head">
+              <h2>Прицел</h2>
+              <small>Собери свой или выбери пресет выше</small>
             </div>
-            <div class="ctrl-grid">
-              <div class="ctrl">
-                <label>Длина (size) <strong id="vSize">2</strong></label>
-                <input type="range" id="xSize" min="0.5" max="6" step="0.5" value="2" oninput="updateAll()" />
+            <div class="xhair-stage" id="xhairStage">
+              <canvas id="xhairCanvas" width="520" height="164"></canvas>
+              <button class="bg-switch" type="button" onclick="toggleBg()">Фон: тёмный / светлый</button>
+            </div>
+            <div class="fields-grid">
+              <div class="field">
+                <label>Длина (size) <output id="vSize">2.5</output></label>
+                <input type="range" id="xSize" min="0.5" max="6" step="0.5" value="2.5" oninput="markCustom(); updateAll()" />
               </div>
-              <div class="ctrl">
-                <label>Толщина (thickness) <strong id="vThick">0.5</strong></label>
-                <input type="range" id="xThick" min="0.5" max="2.5" step="0.5" value="0.5" oninput="updateAll()" />
+              <div class="field">
+                <label>Толщина (thickness) <output id="vThick">1</output></label>
+                <input type="range" id="xThick" min="0.5" max="2.5" step="0.5" value="1" oninput="markCustom(); updateAll()" />
               </div>
-              <div class="ctrl">
-                <label>Зазор (gap) <strong id="vGap">-3</strong></label>
-                <input type="range" id="xGap" min="-5" max="4" step="0.5" value="-3" oninput="updateAll()" />
+              <div class="field">
+                <label>Зазор (gap) <output id="vGap">-2</output></label>
+                <input type="range" id="xGap" min="-5" max="4" step="0.5" value="-2" oninput="markCustom(); updateAll()" />
               </div>
-              <div class="ctrl">
-                <label>Цвет прицела</label>
-                <select id="xColor" onchange="updateAll()">
-                  <option value="1">Зелёный (Green)</option>
-                  <option value="4" selected>Бирюзовый (Cyan)</option>
-                  <option value="2">Жёлтый (Yellow)</option>
-                  <option value="5">Белый (White)</option>
-                  <option value="0">Красный (Red)</option>
+              <div class="field">
+                <label>Цвет</label>
+                <select id="xColor" onchange="markCustom(); updateAll()">
+                  <option value="1" selected>Зелёный</option>
+                  <option value="4">Бирюзовый</option>
+                  <option value="2">Жёлтый</option>
+                  <option value="5">Белый</option>
+                  <option value="0">Красный</option>
                 </select>
               </div>
-              <div class="ctrl">
+              <div class="field">
                 <label>Точка в центре</label>
-                <select id="xDot" onchange="updateAll()">
-                  <option value="0" selected>Выключена (0)</option>
-                  <option value="1">Включена (1)</option>
+                <select id="xDot" onchange="markCustom(); updateAll()">
+                  <option value="0" selected>Выкл (0)</option>
+                  <option value="1">Вкл (1)</option>
                 </select>
               </div>
-              <div class="ctrl">
+              <div class="field">
                 <label>Обводка (outline)</label>
-                <select id="xOutline" onchange="updateAll()">
-                  <option value="0" selected>Без обводки (0)</option>
-                  <option value="1">С обводкой (1)</option>
+                <select id="xOutline" onchange="markCustom(); updateAll()">
+                  <option value="0" selected>Выкл (0)</option>
+                  <option value="1">Вкл (1)</option>
                 </select>
               </div>
             </div>
           </div>
 
-          <div class="panel">
-            <div class="panel-title"><span>3. Монитор, FPS и сеть</span></div>
-            <div class="ctrl-grid">
-              <div class="ctrl">
-                <label>Частота монитора (Hz)</label>
+          <div class="block">
+            <div class="block-head">
+              <h2>Система и сеть</h2>
+            </div>
+            <div class="fields-grid">
+              <div class="field">
+                <label>Частота монитора</label>
                 <select id="optHz" onchange="updateAll()">
                   <option value="60">60 Hz</option>
                   <option value="144" selected>144 Hz</option>
@@ -568,166 +635,284 @@
                   <option value="360">360 Hz</option>
                 </select>
               </div>
-              <div class="ctrl">
+              <div class="field">
                 <label>Лимит FPS (fps_max)</label>
                 <select id="optFpsMax" onchange="updateAll()">
                   <option value="0" selected>Без лимита (0)</option>
-                  <option value="300">300 FPS</option>
-                  <option value="400">400 FPS</option>
-                  <option value="500">500 FPS</option>
+                  <option value="300">300</option>
+                  <option value="400">400</option>
+                  <option value="500">500</option>
                 </select>
               </div>
-              <div class="ctrl">
+              <div class="field">
                 <label>Видеокарта</label>
                 <select id="optGpu" onchange="updateAll()">
-                  <option value="nvidia" selected>NVIDIA (Reflex ON)</option>
+                  <option value="nvidia" selected>NVIDIA</option>
                   <option value="amd">AMD / Intel</option>
                 </select>
               </div>
-              <div class="ctrl">
-                <label>Интернет (rate)</label>
+              <div class="field">
+                <label>Пропускная способность (rate)</label>
                 <select id="optRate" onchange="updateAll()">
-                  <option value="786432" selected>Быстрый (786432 — макс.)</option>
-                  <option value="524288">Средний (524288)</option>
+                  <option value="786432" selected>Максимум (786432)</option>
+                  <option value="524288">Средняя (524288)</option>
                 </select>
               </div>
             </div>
           </div>
 
-          <div class="panel">
-            <div class="panel-title"><span>4. Полезные бинды CS2</span></div>
-            <div class="bind-list">
-              <label class="bind-item">
-                <input type="checkbox" id="bScroll" checked onchange="updateAll()" />
-                <div>
-                  <div class="bind-name">Прыжок на колёсико мыши (mwheeldown + space)</div>
-                  <div class="bind-desc">Удобный распрыг без потери обычного прыжка на пробел</div>
-                </div>
-              </label>
-              <label class="bind-item">
-                <input type="checkbox" id="bHands" checked onchange="updateAll()" />
-                <div>
-                  <div class="bind-name">Смена руки на клавишу H (switchhands)</div>
-                  <div class="bind-desc">Быстрое переключение левой/правой руки для пиков</div>
-                </div>
-              </label>
-              <label class="bind-item">
-                <input type="checkbox" id="bC4" checked onchange="updateAll()" />
-                <div>
-                  <div class="bind-name">Быстрый дроп бомбы C4 на клавишу X</div>
-                  <div class="bind-desc">Мгновенно скидывает бомбу тиммейту и возвращает оружие</div>
-                </div>
-              </label>
-              <label class="bind-item">
-                <input type="checkbox" id="bRadar" checked onchange="updateAll()" />
-                <div>
-                  <div class="bind-name">Удобный радар (видно всю карту сразу)</div>
-                  <div class="bind-desc">Уменьшенный масштаб радара для полного контроля инфы</div>
-                </div>
-              </label>
-              <label class="bind-item">
-                <input type="checkbox" id="bTelemetry" checked onchange="updateAll()" />
-                <div>
-                  <div class="bind-name">Счётчик FPS и пинга в углу экрана</div>
-                  <div class="bind-desc">Встроенная телеметрия CS2 без сторонних оверлеев</div>
-                </div>
-              </label>
-              <label class="bind-item">
-                <input type="checkbox" id="bMute" onchange="updateAll()" />
-                <div>
-                  <div class="bind-name">Клатч-бинд (мут голосового чата на F3)</div>
-                  <div class="bind-desc">Одним нажатием отключает/включает голосовой чат в клатче</div>
-                </div>
-              </label>
+          <div class="block">
+            <div class="block-head">
+              <h2>Бинды</h2>
+              <small>Включи только то, что нужно</small>
             </div>
+            <label class="bind-row">
+              <input type="checkbox" id="bScroll" onchange="updateAll()" />
+              <div>
+                <div class="bind-title">Прыжок на колёсико вниз (mwheeldown + space)</div>
+                <div class="bind-note">Удобный распрыг, пробел тоже остаётся рабочим</div>
+              </div>
+            </label>
+            <label class="bind-row">
+              <input type="checkbox" id="bHands" onchange="updateAll()" />
+              <div>
+                <div class="bind-title">Смена руки на H (switchhands)</div>
+                <div class="bind-note">Переключает оружие между левой и правой рукой</div>
+              </div>
+            </label>
+            <label class="bind-row">
+              <input type="checkbox" id="bC4" onchange="updateAll()" />
+              <div>
+                <div class="bind-title">Быстрый дроп C4 на X</div>
+                <div class="bind-note">Мгновенно скидывает бомбу и возвращает оружие</div>
+              </div>
+            </label>
+            <label class="bind-row">
+              <input type="checkbox" id="bRadar" onchange="updateAll()" />
+              <div>
+                <div class="bind-title">Радар на всю карту</div>
+                <div class="bind-note">Отдаляет масштаб радара, чтобы видеть все позиции</div>
+              </div>
+            </label>
+            <label class="bind-row">
+              <input type="checkbox" id="bTelemetry" onchange="updateAll()" />
+              <div>
+                <div class="bind-title">Счётчик FPS и пинга в углу экрана</div>
+                <div class="bind-note">Штатная телеметрия CS2 без сторонних программ</div>
+              </div>
+            </label>
+            <label class="bind-row">
+              <input type="checkbox" id="bMute" onchange="updateAll()" />
+              <div>
+                <div class="bind-title">Клатч-мут голосового чата на F3</div>
+                <div class="bind-note">Одним нажатием отключает и включает войс тиммейтов</div>
+              </div>
+            </label>
           </div>
         </div>
 
-        <div class="sticky-col">
-          <div class="panel">
-            <div class="panel-title"><span>Параметры запуска Steam</span></div>
-            <div class="launch-box" id="launchOut"></div>
-            <div class="btn-row">
-              <button class="btn" id="btnCopyLaunch" onclick="copyEl('launchOut', this)">Скопировать параметры запуска</button>
+        <aside class="output-col">
+          <div class="block">
+            <div class="block-head">
+              <h2>Параметры запуска Steam</h2>
+            </div>
+            <div class="launch-line" id="launchOut"></div>
+            <div class="actions">
+              <button class="btn" onclick="copyText('launchOut', this)">Скопировать параметры</button>
             </div>
           </div>
 
-          <div class="panel">
-            <div class="panel-title"><span>Готовый файл autoexec.cfg</span></div>
-            <div class="code-box" id="cfgOut"></div>
-            <div class="btn-row">
-              <button class="btn btn-accent" onclick="downloadCfg()">Скачать autoexec.cfg</button>
-              <button class="btn" id="btnCopyCfg" onclick="copyEl('cfgOut', this)">Скопировать текст</button>
+          <div class="block">
+            <div class="block-head">
+              <h2>Готовый autoexec.cfg</h2>
+            </div>
+            <pre class="cfg-pre" id="cfgOut"></pre>
+            <div class="actions">
+              <button class="btn btn-primary" onclick="downloadCfg()">Скачать autoexec.cfg</button>
+              <button class="btn" onclick="copyText('cfgOut', this)">Скопировать текст</button>
             </div>
           </div>
-        </div>
+        </aside>
       </div>
     </section>
 
-    <!-- VIEW 2: FPS OPTIMIZATION GUIDE -->
+    <!-- VIEW 2: CLICKABLE FPS OPTIMIZATION -->
     <section class="view" id="viewFps">
-      <div class="guide-grid">
-        <div class="panel">
-          <div class="panel-title"><span>Графика внутри CS2 (баланс FPS + видимость)</span></div>
-          <table class="kv-table">
-            <tr><td>Повышенный контраст игроков</td><td>Вкл</td></tr>
-            <tr><td>Вертикальная синхронизация (V-Sync)</td><td>Выкл</td></tr>
-            <tr><td>NVIDIA Reflex (низкая задержка)</td><td>Вкл (или Вкл + Ускорение)</td></tr>
-            <tr><td>Сглаживание (MSAA)</td><td>2x или 4x (Выкл на слабом ПК)</td></tr>
-            <tr><td>Общее качество теней</td><td>Высокое (видно тени врагов)</td></tr>
-            <tr><td>Динамические тени</td><td>Все</td></tr>
-            <tr><td>Детализация моделей и текстур</td><td>Низкое</td></tr>
-            <tr><td>Режим фильтрации текстур</td><td>Билинейная</td></tr>
-            <tr><td>Детализация шейдеров / частиц</td><td>Низкое</td></tr>
-            <tr><td>Глобальное затенение (AO)</td><td>Выкл или Среднее</td></tr>
-            <tr><td>Расширенный динамический диапазон</td><td>Производительность</td></tr>
-            <tr><td>FidelityFX Super Resolution</td><td>Выкл (максимальная чёткость)</td></tr>
-          </table>
-        </div>
+      <p class="opt-intro">Нажми на любой пункт в списке — под ним откроется точный путь, куда заходить и что нажимать.</p>
 
-        <div class="panel">
-          <div class="panel-title"><span>Windows 10 / 11 (безопасно, без вирусов)</span></div>
-          <table class="kv-table">
-            <tr><td>Игровой режим Windows (Game Mode)</td><td>Вкл</td></tr>
-            <tr><td>Xbox Game Bar и фоновая запись</td><td>Выкл</td></tr>
-            <tr><td>Схема электропитания</td><td>Высокая производительность</td></tr>
-            <tr><td>Аппаратное ускорение GPU (HAGS)</td><td>Вкл (на RTX 20/30/40/50)</td></tr>
-            <tr><td>Прозрачность и анимации Windows</td><td>Выкл</td></tr>
-            <tr><td>Автозагрузка (Диспетчер задач)</td><td>Убрать лишние программы</td></tr>
-            <tr><td>Оверлеи (Discord / GeForce / Steam)</td><td>Выключить неиспользуемые</td></tr>
-          </table>
-        </div>
+      <div class="opt-section">
+        <h2>Windows 10 / 11</h2>
+        <div class="opt-list">
+          <details class="opt-item">
+            <summary>
+              <span class="opt-name"><span class="opt-plus">+</span>Игровой режим (Game Mode)</span>
+              <span class="opt-val">Вкл</span>
+            </summary>
+            <div class="opt-how">
+              Нажмите <code>Win + I</code> (Параметры) → <strong>Игры</strong> → <strong>Игровой режим</strong> → переведите ползунок в положение <strong>Вкл</strong>. Windows перестанет запускать обновления и лишние фоновые задачи во время катки.
+            </div>
+          </details>
 
-        <div class="panel">
-          <div class="panel-title"><span>Панель управления NVIDIA / AMD</span></div>
-          <table class="kv-table">
-            <tr><td>Режим управления электропитанием</td><td>Предпочтителен режим макс. произв.</td></tr>
-            <tr><td>Фильтрация текстур — качество</td><td>Высокая производительность</td></tr>
-            <tr><td>Режим низкой задержки (NVIDIA)</td><td>Вкл (или Ультра)</td></tr>
-            <tr><td>Вертикальный синхроимпульс</td><td>Выкл</td></tr>
-            <tr><td>Размер кэша шейдеров</td><td>Неограниченно (Unlimited)</td></tr>
-            <tr><td>Потоковая оптимизация</td><td>Вкл</td></tr>
-          </table>
+          <details class="opt-item">
+            <summary>
+              <span class="opt-name"><span class="opt-plus">+</span>Xbox Game Bar и фоновая запись экрана</span>
+              <span class="opt-val">Выкл</span>
+            </summary>
+            <div class="opt-how">
+              Откройте <code>Win + I</code> → <strong>Игры</strong> → <strong>Записи</strong> (Captures) → отключите «Запись того, что произошло». Затем в <strong>Игры → Game Bar</strong> (или Приложения → Системные компоненты → Game Bar) отключите оверлей и разрешение на фоновую работу.
+            </div>
+          </details>
+
+          <details class="opt-item">
+            <summary>
+              <span class="opt-name"><span class="opt-plus">+</span>Схема электропитания</span>
+              <span class="opt-val">Высокая производительность</span>
+            </summary>
+            <div class="opt-how">
+              Нажмите <code>Win + R</code> → введите <code>powercfg.cpl</code> → <code>Enter</code>. Выберите <strong>Высокая производительность</strong> (если её не видно — раскройте «Показать дополнительные схемы»). Это убирает просадки частоты процессора.
+            </div>
+          </details>
+
+          <details class="opt-item">
+            <summary>
+              <span class="opt-name"><span class="opt-plus">+</span>Аппаратное ускорение GPU (HAGS)</span>
+              <span class="opt-val">Вкл (RTX 20/30/40/50)</span>
+            </summary>
+            <div class="opt-how">
+              Откройте <code>Win + I</code> → <strong>Система</strong> → <strong>Дисплей</strong> → <strong>Графика</strong> → <strong>Изменить стандартные параметры графики</strong> → включите «Планирование графического процессора с аппаратным ускорением» и перезагрузите ПК. Там же ниже добавьте <code>cs2.exe</code> и выберите <strong>Высокая производительность</strong>.
+            </div>
+          </details>
+
+          <details class="opt-item">
+            <summary>
+              <span class="opt-name"><span class="opt-plus">+</span>Автозагрузка и лишние оверлеи</span>
+              <span class="opt-val">Очистить</span>
+            </summary>
+            <div class="opt-how">
+              Нажмите <code>Ctrl + Shift + Esc</code> (Диспетчер задач) → вкладка <strong>Автозагрузка приложений</strong> → отключите всё лишнее (торренты, лаунчеры, облака). В <strong>Discord</strong>: Настройки → Игровой оверлей → Выкл, и Настройки → Расширенные → Аппаратное ускорение → Выкл.
+            </div>
+          </details>
+        </div>
+      </div>
+
+      <div class="opt-section">
+        <h2>Панель управления NVIDIA / AMD</h2>
+        <div class="opt-list">
+          <details class="opt-item">
+            <summary>
+              <span class="opt-name"><span class="opt-plus">+</span>Режим управления электропитанием (NVIDIA)</span>
+              <span class="opt-val">Макс. производительность</span>
+            </summary>
+            <div class="opt-how">
+              Нажмите ПКМ по рабочему столу → <strong>Панель управления NVIDIA</strong> → <strong>Управление параметрами 3D</strong> → вкладка <strong>Программные настройки</strong> → выберите <code>Counter-Strike 2 (cs2.exe)</code> → пункт «Режим управления электропитанием» → <strong>Предпочтителен режим максимальной производительности</strong>.
+            </div>
+          </details>
+
+          <details class="opt-item">
+            <summary>
+              <span class="opt-name"><span class="opt-plus">+</span>Режим низкой задержки (Low Latency Mode)</span>
+              <span class="opt-val">Вкл (или Ультра)</span>
+            </summary>
+            <div class="opt-how">
+              Там же в <strong>Панели управления NVIDIA → Управление параметрами 3D → Программные настройки → cs2.exe</strong>. Если в самой CS2 включён NVIDIA Reflex, он автоматически перехватывает управление задержкой.
+            </div>
+          </details>
+
+          <details class="opt-item">
+            <summary>
+              <span class="opt-name"><span class="opt-plus">+</span>Фильтрация текстур — качество</span>
+              <span class="opt-val">Высокая производительность</span>
+            </summary>
+            <div class="opt-how">
+              <strong>Панель управления NVIDIA → Управление параметрами 3D → cs2.exe</strong> → «Фильтрация текстур — качество» → <strong>Высокая производительность</strong>. Даёт стабильный прирост FPS без потери видимости врагов.
+            </div>
+          </details>
+
+          <details class="opt-item">
+            <summary>
+              <span class="opt-name"><span class="opt-plus">+</span>Размер кэша шейдеров (Shader Cache Size)</span>
+              <span class="opt-val">Неограниченно</span>
+            </summary>
+            <div class="opt-how">
+              <strong>Панель управления NVIDIA → Управление параметрами 3D → Глобальные параметры</strong> → «Размер кэша шейдеров» → <strong>Неограниченно</strong> (Unlimited). Убирает микрофризы при первом появлении гранат, дыма и новых карт.
+            </div>
+          </details>
+
+          <details class="opt-item">
+            <summary>
+              <span class="opt-name"><span class="opt-plus">+</span>Для видеокарт AMD (Adrenalin)</span>
+              <span class="opt-val">Anti-Lag Вкл / Chill Выкл</span>
+            </summary>
+            <div class="opt-how">
+              Откройте <strong>AMD Software: Adrenalin Edition</strong> → вкладка <strong>Игры</strong> → выберите <strong>Counter-Strike 2</strong> → включите <strong>Radeon Anti-Lag</strong>, а <strong>Radeon Chill</strong>, <strong>Enhanced Sync</strong> и <strong>Wait for Vertical Refresh</strong> переведите в <strong>Выкл</strong>.
+            </div>
+          </details>
+        </div>
+      </div>
+
+      <div class="opt-section">
+        <h2>Настройки графики внутри CS2</h2>
+        <div class="opt-list">
+          <details class="opt-item">
+            <summary>
+              <span class="opt-name"><span class="opt-plus">+</span>Тени и контраст игроков</span>
+              <span class="opt-val">Тени: Высокое · Контраст: Вкл</span>
+            </summary>
+            <div class="opt-how">
+              <strong>CS2 → Настройки → Изображение → Расширенные настройки</strong>: «Повышенный контраст игроков» — <strong>Вкл</strong>, «Общее качество теней» — <strong>Высокое</strong>, «Динамические тени» — <strong>Все</strong>. Это единственные тяжёлые пункты, которые дают игровое преимущество (видно тень противника до его выхода).
+            </div>
+          </details>
+
+          <details class="opt-item">
+            <summary>
+              <span class="opt-name"><span class="opt-plus">+</span>Текстуры, шейдеры, частицы и AO</span>
+              <span class="opt-val">Низкое / Выкл</span>
+            </summary>
+            <div class="opt-how">
+              Там же в <strong>Расширенных настройках видео CS2</strong>: детализация моделей/текстур — <strong>Низкое</strong>, фильтрация — <strong>Билинейная</strong>, детализация шейдеров и частиц — <strong>Низкое</strong>, глобальное затенение (AO) — <strong>Выкл</strong> (или Среднее на мощном ПК), HDR — <strong>Производительность</strong>.
+            </div>
+          </details>
+
+          <details class="opt-item">
+            <summary>
+              <span class="opt-name"><span class="opt-plus">+</span>Сглаживание (MSAA), V-Sync и FSR</span>
+              <span class="opt-val">MSAA 2x/Выкл · V-Sync Выкл · FSR Выкл</span>
+            </summary>
+            <div class="opt-how">
+              <strong>Вертикальная синхронизация</strong> — строго <strong>Выкл</strong> (добавляет огромную задержку мыши). <strong>FidelityFX Super Resolution (FSR)</strong> — <strong>Выкл</strong> (сильно мылит дальних врагов). <strong>MSAA</strong> — <strong>2x</strong> на среднем ПК или <strong>Выкл</strong> на слабом.
+            </div>
+          </details>
         </div>
       </div>
     </section>
 
-    <!-- VIEW 3: HOW TO INSTALL -->
+    <!-- VIEW 3: INSTALL -->
     <section class="view" id="viewInstall">
-      <div class="panel">
-        <div class="panel-title"><span>Как установить autoexec.cfg за 1 минуту</span></div>
-        <p><strong>Шаг 1.</strong> На вкладке «Конструктор CFG» настройте прицел и бинды, затем нажмите <strong>«Скачать autoexec.cfg»</strong>.</p>
-        <p><strong>Шаг 2.</strong> Переместите скачанный файл в папку конфигурации CS2:</p>
-        <code class="path-code">C:\Program Files (x86)\Steam\steamapps\common\Counter-Strike Global Offensive\game\csgo\cfg\autoexec.cfg</code>
-        <p style="color: var(--muted); font-size: 13px;">Быстрый способ открыть эту папку: Steam → ПКМ по Counter-Strike 2 → Управление → Просмотреть локальные файлы → папка <code>game</code> → <code>csgo</code> → <code>cfg</code>.</p>
-        <p><strong>Шаг 3.</strong> Скопируйте <strong>Параметры запуска Steam</strong> из конструктора → в Steam нажмите ПКМ по CS2 → Свойства → Общие → вставьте в поле <strong>«Параметры запуска»</strong>.</p>
-        <p><strong>Шаг 4.</strong> Запустите CS2. Конфиг применится автоматически. Если захотите перезагрузить его вручную в игре, откройте консоль (<code>~</code>) и введите: <code>exec autoexec</code>.</p>
+      <div class="install-steps">
+        <div class="install-step">
+          <h3>1. Скачайте готовый autoexec.cfg</h3>
+          <p>Перейдите на вкладку «Конфиг», настройте прицел и бинды и нажмите «Скачать autoexec.cfg».</p>
+        </div>
+        <div class="install-step">
+          <h3>2. Положите файл в папку cfg</h3>
+          <p>Откройте Steam → ПКМ по Counter-Strike 2 → Управление → Просмотреть локальные файлы → <code>game</code> → <code>csgo</code> → <code>cfg</code>:</p>
+          <code class="path-line">C:\Program Files (x86)\Steam\steamapps\common\Counter-Strike Global Offensive\game\csgo\cfg\autoexec.cfg</code>
+        </div>
+        <div class="install-step">
+          <h3>3. Пропишите параметры запуска в Steam</h3>
+          <p>Скопируйте строку из блока «Параметры запуска Steam» → в Steam нажмите ПКМ по CS2 → Свойства → Общие → вставьте в поле «Параметры запуска».</p>
+        </div>
+        <div class="install-step">
+          <h3>4. Проверка в игре</h3>
+          <p>После запуска CS2 конфиг подхватится сам. Чтобы применить его вручную в любой момент, откройте консоль (<code>~</code>) и напишите <code>exec autoexec</code>.</p>
+        </div>
       </div>
     </section>
-  </div>
+  </main>
 
   <script>
     const PRESETS = {
+      custom: { size: 2.5, thick: 1.0, gap: -2.0, color: "1", dot: "0", outline: "0" },
       donk:   { size: 1.5, thick: 0.5, gap: -3.5, color: "4", dot: "0", outline: "0" },
       monesy: { size: 2.0, thick: 0.5, gap: -3.0, color: "2", dot: "0", outline: "0" },
       zywoo:  { size: 2.0, thick: 0.5, gap: -3.0, color: "1", dot: "0", outline: "0" },
@@ -743,15 +928,27 @@
       "5": "#ffffff"
     };
 
+    document.querySelectorAll(".opt-item").forEach((el) => {
+      el.addEventListener("toggle", () => {
+        const sign = el.querySelector(".opt-plus");
+        if (sign) sign.textContent = el.open ? "−" : "+";
+      });
+    });
+
     function switchView(name) {
       ["builder", "fps", "install"].forEach((v) => {
-        document.getElementById("view" + v.charAt(0).toUpperCase() + v.slice(1)).classList.toggle("active", v === name);
-        document.getElementById("tab" + v.charAt(0).toUpperCase() + v.slice(1)).classList.toggle("active", v === name);
+        const cap = v.charAt(0).toUpperCase() + v.slice(1);
+        document.getElementById("view" + cap).classList.toggle("active", v === name);
+        document.getElementById("tab" + cap).classList.toggle("active", v === name);
       });
     }
 
-    function toggleXhairBg() {
-      document.getElementById("xhairBox").classList.toggle("bg-bright");
+    function toggleBg() {
+      document.getElementById("xhairStage").classList.toggle("light");
+    }
+
+    function markCustom() {
+      document.querySelectorAll(".preset-btn").forEach((b, i) => b.classList.toggle("active", i === 0));
     }
 
     function applyPreset(key, btn) {
@@ -780,7 +977,7 @@
       const len = Math.max(2, Math.round(size * scale * 2));
       const th = Math.max(2, Math.round(thick * scale * 1.6));
       const g = Math.max(0, Math.round((gap + 5) * 1.8));
-      const col = COLOR_MAP[colorKey] || "#22d3ee";
+      const col = COLOR_MAP[colorKey] || "#22c55e";
 
       const rects = [
         [cx - g - len, cy - Math.floor(th / 2), len, th],
@@ -829,9 +1026,8 @@
       document.getElementById("launchOut").textContent = launchArgs;
 
       const lines = [
-        "// CS2 Studio — autoexec.cfg (Danyae777 / FunPay)",
+        "// CS2 autoexec.cfg",
         "",
-        "// --- Performance & Network ---",
         `fps_max ${fpsMax}`,
         "fps_max_ui 120",
         `rate ${rate}`,
@@ -839,7 +1035,6 @@
         "r_fullscreen_gamma 2.2",
         "engine_low_latency_sleep_after_client_tick true",
         "",
-        "// --- Crosshair ---",
         "cl_crosshairstyle 4",
         `cl_crosshairsize ${size}`,
         `cl_crosshairthickness ${thick}`,
@@ -852,41 +1047,29 @@
       ];
 
       if (document.getElementById("bScroll").checked) {
-        lines.push("// --- Scroll Jump ---", 'bind "mwheeldown" "+jump"', 'bind "space" "+jump"', "");
+        lines.push('bind "mwheeldown" "+jump"', 'bind "space" "+jump"', "");
       }
       if (document.getElementById("bHands").checked) {
-        lines.push("// --- Switch Hands ---", 'bind "h" "switchhands"', "");
+        lines.push('bind "h" "switchhands"', "");
       }
       if (document.getElementById("bC4").checked) {
-        lines.push("// --- Fast Drop C4 ---", 'bind "x" "slot3; slot5; drop"', "");
+        lines.push('bind "x" "slot3; slot5; drop"', "");
       }
       if (document.getElementById("bRadar").checked) {
-        lines.push(
-          "// --- Full Map Radar ---",
-          "cl_radar_always_centered 0",
-          "cl_radar_scale 0.38",
-          "cl_hud_radar_scale 1.15",
-          "cl_radar_icon_scale_min 0.65",
-          ""
-        );
+        lines.push("cl_radar_always_centered 0", "cl_radar_scale 0.38", "cl_hud_radar_scale 1.15", "cl_radar_icon_scale_min 0.65", "");
       }
       if (document.getElementById("bTelemetry").checked) {
-        lines.push(
-          "// --- FPS & Ping Telemetry ---",
-          "cl_hud_telemetry_frametime_show 2",
-          "cl_hud_telemetry_ping_show 2",
-          ""
-        );
+        lines.push("cl_hud_telemetry_frametime_show 2", "cl_hud_telemetry_ping_show 2", "");
       }
       if (document.getElementById("bMute").checked) {
-        lines.push("// --- Clutch Voice Mute ---", 'bind "f3" "toggle voice_modenable 0 1"', "");
+        lines.push('bind "f3" "toggle voice_modenable 0 1"', "");
       }
 
-      lines.push("host_writeconfig", 'echo "=== CS2 Studio autoexec.cfg loaded ==="');
+      lines.push("host_writeconfig", 'echo "autoexec.cfg loaded"');
       document.getElementById("cfgOut").textContent = lines.join("\n");
     }
 
-    function copyEl(id, btn) {
+    function copyText(id, btn) {
       const val = document.getElementById(id).textContent;
       const done = () => {
         if (btn._t) clearTimeout(btn._t);
@@ -897,7 +1080,7 @@
         btn._t = setTimeout(() => {
           btn.textContent = orig;
           btn.classList.remove("copied");
-        }, 1400);
+        }, 1300);
       };
       if (navigator.clipboard && navigator.clipboard.writeText) {
         navigator.clipboard.writeText(val).then(done).catch(() => fallbackCopy(val, done));
